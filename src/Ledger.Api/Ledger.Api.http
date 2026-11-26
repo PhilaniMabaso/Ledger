@@ -1,0 +1,20 @@
+@Api = http://localhost:5219
+
+### Record an adjustment
+POST {{Api}}/ledger/adjustments
+Content-Type: application/json
+
+{
+  "externalAdjustmentId": "adj-2026-0001",
+  "customerId": "C00123",
+  "amount": 50.00,
+  "reason": "Return",
+  "occurredAt": "2026-11-12T10:30:00Z",
+  "notes": "RMA-441"
+}
+
+### Get balance
+GET {{Api}}/ledger/customers/C00123/balance
+Accept: application/json
+
+###
